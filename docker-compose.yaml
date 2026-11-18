@@ -1,0 +1,49 @@
+services: 
+  mysql:
+    image: mysql:oracle
+    container_name: my_sql_online_store
+    environment: 
+      - MYSQL_DATABASE=online_store_db
+      - MYSQL_ROOT_PASSWORD=1234
+    volumes:
+      - data:/var/lib/mysql
+    networks:
+      - my_sql_online_store_net
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p1234"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+  adminer:
+    image: adminer
+    container_name: adminer_cont
+    environment: 
+      - ADMINER_DEFAULT_SERVER=my_sql
+    ports:
+      - 8080:8080
+    networks:
+      - my_sql_online_store_net
+    depends_on:
+      - mysql
+  app:
+    build: ./
+    image: online_store:01
+    container_name: online_store_cont
+    #links:
+    #  - mysql:my_db
+    ports:
+      - 5000:3000
+    networks:
+      - my_sql_online_store_net
+    volumes:
+      - ./:/online_store
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+networks:
+  my_sql_online_store_net:
+    driver: bridge
+
+volumes:
+  data:
