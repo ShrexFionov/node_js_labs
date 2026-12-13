@@ -2,9 +2,11 @@
   "name": "node_js_labs",
   "version": "1.0.0",
   "description": "",
-  "main": "app.js",
+  "main": "dist/index.js",
   "scripts": {
-    "dev": "nodemon app.js"
+    "dev": "ts-node-dev --respawn --transpile-only src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js"
   },
   "repository": {
     "type": "git",
@@ -13,7 +15,7 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "module",
+  "type": "commonjs",
   "bugs": {
     "url": "https://github.com/ShrexFionov/node_js_labs/issues"
   },
@@ -21,7 +23,6 @@
   "dependencies": {
     "bcrypt": "^6.0.0",
     "dotenv": "^18.0.6",
-    "env": "^0.0.2",
     "express": "^5.2.1",
     "express-fileupload": "^1.5.2",
     "jsonwebtoken": "^9.0.3",
@@ -30,6 +31,7 @@
     "uuid": "^14.0.3"
   },
   "devDependencies": {
-    "nodemon": "^3.1.14"
+    "nodemon": "^3.1.14",
+    "typescript": "^6.0.3"
   }
 }
