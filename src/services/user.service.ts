@@ -10,7 +10,7 @@ class UserService {
     private generateToken(id: number, email: string, role: string) {
         return jwt.sign(
             { id, email, role },
-            String(process.env.PRIVATEKEY),
+            String(process.env.PRIVATE_KEY),
             { expiresIn: '10h' }
         );
     }
